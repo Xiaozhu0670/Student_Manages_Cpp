@@ -1,0 +1,63 @@
+//Student_Mark_Manage
+//globals.h
+#ifndef STUDENT_MANAGE_H//识别是否宏定义，保证只执行一次
+#define STUDENT_MANAGE_H
+
+#include <string>
+
+//1.======Student_Manage(基础功能)======
+//==F1(使用结构体+链表)==
+struct student{
+    std::string ids, names;
+    int chinese, math, english, total, avg;
+    student *next;
+};
+
+extern student *head, *tail;//通过extern先告诉编译器有这个变量，然后需要在main.cpp的main函数外再声明，来分配内存地址。
+extern int n;//记录人数
+
+==F2（录入学生）==
+void addStudent();
+
+//==F3（显示全部）==
+void showAll();
+
+//==F4（按学号查找）==
+void findStudent();
+
+//==F5(按学号修改)==
+void modifyStudent();
+
+//==F6(按学号删除)==
+void deleteStudent();
+
+
+//2.======Statistics(统计与排序)======
+//==F7(单科统计)==
+void statBySubject();
+
+//==F8(总分排序)==
+void sortByTotal();
+
+//==F9(排名输出)==
+void printRank();
+
+//==F10(分段统计)==
+void statBySegment();
+
+
+//3.======Sring_utils(姓名/学号处理)======
+//==F11(姓名处理)==
+
+//==F12(学号检验)==
+
+
+
+//4.======File_io(文件读写)======
+//==F13(保存文件)==
+void saveToFile(const std::string &filename);
+
+//==F14(从文件加载)==
+void loadFromFile(const std::string &filename); 
+
+#endif
