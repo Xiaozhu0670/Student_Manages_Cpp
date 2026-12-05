@@ -23,13 +23,12 @@ void ids_check(std::string name, int *input){
         }
     }
 
-    student *p = head;
-    do{
+    student *p = head -> next;//头结点没有存数据
+    for(int i = 0; i < n; i++){//for循环更加简洁明了
         if(name.compare(p -> ids) == 0){
             *input = 3;//标记用户输入的学号与已知的重复
             break;
         }
         p = p -> next;
     }
-    while((p -> next) != nullptr);
 }
