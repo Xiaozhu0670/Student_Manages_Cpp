@@ -8,15 +8,16 @@
 //1.======Student_Manage(基础功能)======
 //==F1(使用结构体+链表)==
 struct student{
-    std::string ids, names;
-    int chinese, math, english, total, avg;
+    std::string ids {}, names {};
+    int chinese {0}, math {0}, english {0}, total {0};
+    double avg {0};
     student *next;
 };
 
 extern student *head, *tail;//通过extern先告诉编译器有这个变量，然后需要在main.cpp的main函数外再声明，来分配内存地址。
 extern int n;//记录人数
 
-==F2（录入学生）==
+//==F2（录入学生）==
 void addStudent();
 
 //==F3（显示全部）==
@@ -49,8 +50,9 @@ void statBySegment();
 //3.======Sring_utils(姓名/学号处理)======
 //==F11(姓名处理)==
 
-//==F12(学号检验)==
 
+//==F12(学号检验)==
+void ids_check(std::string name, int *input);
 
 
 //4.======File_io(文件读写)======
