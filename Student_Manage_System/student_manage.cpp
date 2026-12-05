@@ -1,5 +1,6 @@
 #include "globals.h"
 #include <iostream>
+#include <string>
 
 //==F2（录入学生）==
 void addStudent(){
@@ -52,6 +53,10 @@ void addStudent(){
 
         if(input == 1 && grade[0] == 0){
 
+            p1 -> chinese = grade[1];
+            p1 -> math = grade[2];
+            p1 -> english = grade[3];
+
             for(int i = 1; i <= 3; i++){
                 (p1 -> total) += grade[i];
             }
@@ -88,6 +93,7 @@ void showAll(){
             std::cout<<"已经全部显示。\n";
             std::cout<<"按回车返回主菜单";
             std::cin.ignore(1000, '\n');
+            std::cout<<std::endl;
             return;
         }
         else
@@ -97,7 +103,42 @@ void showAll(){
 
 //==F4（按学号查找）==
 void findStudent(){
+    if((head -> next) == nullptr){
+        std::cout<<"现在系统中无存储任何学生信息。\n";
+        std::cout<<"按回车返回主菜单";
+        std::cin.ignore(1000, '\n');
+        std::cout<<std::endl;
+        return;
+    }
+    student *p = head -> next;
 
+    std::cout<<"\n请输入要查找的学号：";
+    std::string search_str;
+    getline(std::cin, search_str, '\n');
+
+    for(int i = 0; i < n; i++){//遍历链表
+        if((p -> ids).compare(search_str) == 0){
+            std::cout<<"学号\t|" <<"姓名\t|";
+            std::cout<<"语文\t|" <<"数学\t|" <<"英语\t|";
+            std::cout<<"总分\t|" <<"平均分" <<std::endl;
+
+            std::cout<<p -> ids <<"\t|" <<p -> names <<"\t|";
+            std::cout<<p -> chinese <<"\t|" <<p -> math <<"\t|" <<p -> english <<"\t|";
+            std::cout<<p -> total <<"\t|" <<p -> avg <<std::endl;
+
+            std::cout<<"按回车返回主菜单";
+            std::cin.ignore(1000, '\n');
+            std::cout<<std::endl;
+            return;
+        }
+
+        p = p -> next;
+    }
+
+    std::cout<<"查无此人\n";
+    std::cout<<"按回车返回主菜单";
+    std::cin.ignore(1000, '\n');
+    std::cout<<std::endl;
 }
 
 //==F5(按学号修改)==
