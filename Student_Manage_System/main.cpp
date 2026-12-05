@@ -1,6 +1,6 @@
-#include <iostream>
-#include <cstdlib>//是system的头文件
 #include "globals.h"
+#include <iostream>
+#include <cstdlib>//是system的在cpp中的头文件
 
 student *head, *tail;
 int n = 0;//为globals中的全局变量声明分配地址与初始化
@@ -30,8 +30,7 @@ int main(){
             std::cin.ignore(10000,'\n');//清除用户输入留下的\n
 
             std::cout<<"输入不合法，请输入数字。\n按Enter返回主菜单";
-            std::cin.get();//营造等待用户输入界面
-            std::cin.ignore(10000,'\n');
+            std::cin.ignore(10000,'\n');//营造等待用户输入界面
 
             std::cout<<std::endl;
 
@@ -41,7 +40,6 @@ int main(){
             std::cin.ignore(10000,'\n');
 
             std::cout<<"输入不合法，请输入菜单所给数字。\n按Enter返回主菜单";
-            std::cin.get();
             std::cin.ignore(10000,'\n');
 
             std::cout<<std::endl;
@@ -51,10 +49,12 @@ int main(){
 
         if(choice == 0){
             std::cout<<"已退出,输入任意字符可结束程序。";
-            std::cin.get();
+            std::cin.ignore(10000, '\n');
+            std::cin.ignore(10000, '\n');
+            return 0;
         }
 
-
+        std::cin.ignore(10000, '\n');//清除用户选择适合留下的'\n'
         switch(choice){
             case 1 :
                 addStudent();
