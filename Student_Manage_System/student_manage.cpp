@@ -114,7 +114,7 @@ void findStudent(){
 
     student *p = head -> next;
 
-    p = search_ids(p);
+    p = search_ids(p, 4);
 
     if(p != nullptr){
         std::cout<<"已找到该学生\n";
@@ -151,7 +151,7 @@ void modifyStudent(){
     }
     
     student *p = head -> next;
-    p = search_ids(p);
+    p = search_ids(p, 5);
 
     if(p == nullptr){//将判断放在外面，防止形成野指针
         std::cout<<"未找到该学号的学生,";
@@ -216,5 +216,37 @@ void modifyStudent(){
 
 //==F6(按学号删除)==
 void deleteStudent(){
+    if((head -> next) == nullptr){//检测是否有学生信息
+        std::cout<<"现在系统中无存储任何学生信息。\n";
+        std::cout<<"按回车返回主菜单";
+        std::cin.ignore(1000, '\n');
+        std::cout<<std::endl;
+        return;
+    }
 
+    student *p = head -> next;
+    p = search_ids(p, 6);
+
+    if(p == nullptr){//将判断语句放在外面，防止形成野指针
+        std::cout<<"未找到该学号的学生,";
+        std::cout<<"按回车返回主菜单";
+        std::cin.ignore(1000, '\n');
+        std::cout<<std::endl;
+        return;
+    }
+
+    student *p1 = head;//防止第一个为所找寻的目标
+    for(int i = 0; i < n; i++){//无需防范p2指向nullptr
+        student *p2 = p1 -> next;//前面条件保证了在p1到达tail的时候，一定会找到p的前一个节点
+        if((p2 -> ids).compare(p -> ids) == 0)
+            break;
+        p1 = p1 -> next;
+    }
+
+    (p1 -> next) = p -> next;
+    delete p;//删除节点
+    
+    std::cout<<"\n已经成功删除改学生\n按回车返回主菜单。";
+    std::cin.ignore(1000, '\n');
+    std::cout<<std::endl;
 }

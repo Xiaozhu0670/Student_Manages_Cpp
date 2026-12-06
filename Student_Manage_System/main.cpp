@@ -68,10 +68,10 @@ int main(){
             case 4 :
                 modifyStudent();
                 break;
-/*            case 5 :
+            case 5 :
                 deleteStudent();
                 break;
-            case 6 :
+/*            case 6 :
                 statBySubject();
                 break;
             case 7 :

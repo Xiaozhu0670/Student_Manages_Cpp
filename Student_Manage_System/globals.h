@@ -65,5 +65,5 @@ void loadFromFile(const std::string &filename);
 
 //5.======常用函数(Frequently_used_functions)======
 //==学号搜寻==
-student* search_ids(student *p);//主要用于F4、F5、F6
+student* search_ids(student *p, int choice);//主要用于F4、F5、F6
 #endif

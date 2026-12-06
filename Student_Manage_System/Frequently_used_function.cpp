@@ -1,14 +1,19 @@
 #include "globals.h"
 #include <iostream>
 
-//==学号搜寻==
-student* search_ids(student *p){
+//==学号搜寻==，主要用于F4、F5、F6
+student* search_ids(student *p, int choice){
+    std::string str[15] = {};
+    str[4] = "查找";
+    str[5] = "修改";
+    str[6] = "删除";
+    
     while(p != nullptr){
         int input = 1;
 
-        std::cout<<"\n请输入要查找的学号：";
+        std::cout<<"\n请输入学号" <<str[choice] <<"：";
         std::string aim_ids;
-        getline(std::cin, aim_ids, '\n');//获取要查找的学号
+        getline(std::cin, aim_ids, '\n');//获取要查找\删除\修改信息的学号
 
         if(aim_ids.empty() || (aim_ids.find_first_not_of("\t\n\r\f\v") == std::string::npos)){
             //后面的判断是否只包含了不会显示的字符
