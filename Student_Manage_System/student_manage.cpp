@@ -20,7 +20,7 @@ void addStudent(){
         getline(std::cin, p1 -> ids, ' ');//获取学号和姓名,并且如果遇到的是空格直接停止
         getline(std::cin, p1 -> names, ' ');
 
-        for(int i = 1; i <= 3; i++){
+        for(int i = 1; i <= 3; i++){//存在问题，如果用户输入的是abc等字符，也可以正常获取并且会回到主菜单
             std::cin>>grade[i];
             if(grade[i] < 0 || grade[i] > 100)
                 grade[0] = -1;
@@ -114,31 +114,26 @@ void findStudent(){
 
     student *p = head -> next;
 
-    std::cout<<"\n请输入要查找的学号：";
-    std::string search_str;
-    getline(std::cin, search_str, '\n');
+    p = search_ids(p);
 
-    for(int i = 0; i < n; i++){//遍历链表
-        if((p -> ids).compare(search_str) == 0){
-            std::cout<<"已找到该学生\n";
-            std::cout<<"学号\t|" <<"姓名\t|";
-            std::cout<<"语文\t|" <<"数学\t|" <<"英语\t|";
-            std::cout<<"总分\t|" <<"平均分" <<std::endl;
+    if(p != nullptr){
+        std::cout<<"已找到该学生\n";
+        std::cout<<"学号\t|" <<"姓名\t|";
+        std::cout<<"语文\t|" <<"数学\t|" <<"英语\t|";
+        std::cout<<"总分\t|" <<"平均分" <<std::endl;
 
-            std::cout<<p -> ids <<"\t|" <<p -> names <<"\t|";
-            std::cout<<p -> chinese <<"\t|" <<p -> math <<"\t|" <<p -> english <<"\t|";
-            std::cout<<p -> total <<"\t|" <<p -> avg <<std::endl;
+        std::cout<<p -> ids <<"\t|" <<p -> names <<"\t|";
+        std::cout<<p -> chinese <<"\t|" <<p -> math <<"\t|" <<p -> english <<"\t|";
+        std::cout<<p -> total <<"\t|" <<p -> avg <<std::endl;
 
-            std::cout<<"按回车返回主菜单";
-            std::cin.ignore(1000, '\n');
-            std::cout<<std::endl;
-            return;
-        }
-
-        p = p -> next;
+        std::cout<<"按回车返回主菜单";
+        std::cin.ignore(1000, '\n');
+        std::cout<<std::endl;
+        return;
     }
 
     //因为后续没有调用p，所以即使p指向空指针也可以不在意
+    //此时的条件为p == nullptr
     std::cout<<"查无此人\n";
     std::cout<<"按回车返回主菜单";
     std::cin.ignore(1000, '\n');
@@ -156,20 +151,10 @@ void modifyStudent(){
     }
     
     student *p = head -> next;
+    p = search_ids(p);
 
-    std::cout<<"\n请输入要学号,来查找修改的学生：";
-    std::string search_str;
-    getline(std::cin, search_str, '\n');
-
-    for(int i = 0; i < n; i++){//遍历链表
-        if((p -> ids).compare(search_str) == 0)
-            break;
-
-        p = p -> next;
-    }
-
-    if(p == nullptr){//将判断放在外面，如果放在里面会因为没有=n，而导致这一步失效，
-        std::cout<<"未找到该学号的学生,";//进而形成野指针
+    if(p == nullptr){//将判断放在外面，防止形成野指针
+        std::cout<<"未找到该学号的学生,";
         std::cout<<"按回车返回主菜单";
         std::cin.ignore(1000, '\n');
         std::cout<<std::endl;
