@@ -79,6 +79,7 @@ void showAll(){
         std::cout<<std::endl;
         return;
     }
+
     student *p = head -> next;
 
     std::cout<<"学号\t|" <<"姓名\t|";
@@ -110,6 +111,7 @@ void findStudent(){
         std::cout<<std::endl;
         return;
     }
+
     student *p = head -> next;
 
     std::cout<<"\n请输入要查找的学号：";
@@ -118,6 +120,7 @@ void findStudent(){
 
     for(int i = 0; i < n; i++){//遍历链表
         if((p -> ids).compare(search_str) == 0){
+            std::cout<<"已找到该学生\n";
             std::cout<<"学号\t|" <<"姓名\t|";
             std::cout<<"语文\t|" <<"数学\t|" <<"英语\t|";
             std::cout<<"总分\t|" <<"平均分" <<std::endl;
@@ -135,6 +138,7 @@ void findStudent(){
         p = p -> next;
     }
 
+    //因为后续没有调用p，所以即使p指向空指针也可以不在意
     std::cout<<"查无此人\n";
     std::cout<<"按回车返回主菜单";
     std::cin.ignore(1000, '\n');
@@ -143,7 +147,86 @@ void findStudent(){
 
 //==F5(按学号修改)==
 void modifyStudent(){
+    if((head -> next) == nullptr){//检测是否有学生信息
+        std::cout<<"现在系统中无存储任何学生信息。\n";
+        std::cout<<"按回车返回主菜单";
+        std::cin.ignore(1000, '\n');
+        std::cout<<std::endl;
+        return;
+    }
+    
+    student *p = head -> next;
 
+    std::cout<<"\n请输入要学号,来查找修改的学生：";
+    std::string search_str;
+    getline(std::cin, search_str, '\n');
+
+    for(int i = 0; i < n; i++){//遍历链表
+        if((p -> ids).compare(search_str) == 0)
+            break;
+
+        p = p -> next;
+    }
+
+    if(p == nullptr){//将判断放在外面，如果放在里面会因为没有=n，而导致这一步失效，
+        std::cout<<"未找到该学号的学生,";//进而形成野指针
+        std::cout<<"按回车返回主菜单";
+        std::cin.ignore(1000, '\n');
+        std::cout<<std::endl;
+        return;
+    }
+
+    std::cout<<"已找到要修改学生的信息,\n";
+
+    while (true){
+        int grade[4] = {0};
+        std::string name = {};//临时记录成绩和名字
+
+        //原始信息输入
+        std::cout<<"原始信息为\n";
+        std::cout<<"学号\t|" <<"姓名\t|";
+        std::cout<<"语文\t|" <<"数学\t|" <<"英语\t|";
+        std::cout<<"总分\t|" <<"平均分" <<std::endl;
+        std::cout<<p -> ids <<"\t|" <<p -> names <<"\t|";
+        std::cout<<p -> chinese <<"\t|" <<p -> math <<"\t|" <<p -> english <<"\t|";
+        std::cout<<p -> total <<"\t|" <<p -> avg <<std::endl;
+
+        std::cout<<"请分别输入要修改的姓名和各科分数\n";
+        std::cout<<"Tips：不修改的部分则填入原始数据,每个数据用空格隔开\n";
+        
+        getline(std::cin, name, ' ');
+        for(int i = 1; i <= 3; i++){
+            std::cin>>grade[i];
+            if(grade[i] < 0 || grade[i] > 100)
+                grade[0] = -1;//标记成绩是否输入合法
+        }
+        std::cin.ignore(1000, '\n');//清除缓冲区
+
+        if(grade[0] == -1){
+            std::cout<<"\n成绩输入不合法\n";
+            std::cout<<"成绩输入需满足以下条件：\n1.纯数字\n2.在0到100之间。\n";
+            std::cout<<"按回车重新输入";
+            std::cin.ignore(1000, '\n');
+            std::cout<<std::endl;
+            continue;
+        }
+
+        p -> names = name;
+        p -> chinese = grade[1];
+        p -> math = grade[2];
+        p -> english = grade[3];
+
+        p -> total = 0;//要赋值，不然会和原来成绩一起相加
+        for(int i = 1; i <= 3; i++){
+            (p -> total) += grade[i];
+        }
+        (p -> avg) = (p -> total) / 3.0;//计算平均分(avg)和总分(total)
+
+        std::cout<<"\n信息修改成功\n按回车返回主菜单。";
+        std::cin.ignore(1000, '\n');
+        std::cout<<std::endl;
+        return;
+    }
 }
 
 //==F6(按学号删除)==
