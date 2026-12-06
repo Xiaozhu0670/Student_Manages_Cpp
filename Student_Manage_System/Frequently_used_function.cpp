@@ -19,9 +19,11 @@ student* search_ids(student *p){
             input = 4;//标记用户长度输入长度错误,即不合法
         }
 
-        for(int i = 0; i < 4; i++){
-            if(aim_ids[i] < '0' || aim_ids[i] > '9'){
-                input = 4;//标记用户长度输入长度错误,即不合法
+        else if(aim_ids.length() == 4){//防止string越界
+            for(int i = 0; i < 4; i++){
+                if(aim_ids[i] < '0' || aim_ids[i] > '9'){
+                    input = 4;//标记用户长度输入长度错误,即不合法
+                }
             }
         }
 
@@ -38,6 +40,7 @@ student* search_ids(student *p){
         if(input != 1){
             std::cout<<"\n按下回车来继续进行。";
             std::cin.ignore(1000, '\n');
+            p = head -> next;//重置指针，可以再次遍历链表
             continue;
         }
 

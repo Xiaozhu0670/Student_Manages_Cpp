@@ -17,9 +17,11 @@ void ids_check(std::string name, int *input){
         return;
     }
 
-    for(int i = 0; i < 4; i++){
-        if(name[i] < '0' || name[i] > '9'){
-            *input = 4;//标记用户长度输入长度错误,即不合法
+    else if(name.length() == 4){//防止string越界
+        for(int i = 0; i < 4; i++){
+            if(name[i] < '0' || name[i] > '9'){
+                *input = 4;//标记用户长度输入长度错误,即不合法
+            }
         }
     }
 
