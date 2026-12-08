@@ -58,3 +58,40 @@ student* search_ids(student *p, int choice){
     }
     return p;
 }
+
+
+//==成绩合法性==, 主要用于F2、F5
+void grade_valid(int grade[]){
+    std::string str;
+    getline(std::cin, str);//此时不需要加ignore,因为getline会吞掉最后一个\n
+
+    int multiplier = 1;
+    int times = 0;//记录成绩间的空格个数
+
+    int len = static_cast<int>(str.length());//获取从语文到英语的总成绩的长度
+    for(int i = len - 1, j = 3; i >= 0 && j >= 1; i--){
+        if(str[i] >= '0' && str[i] <= '9'){
+            grade[j] += (str[i] - '0') * multiplier;
+            multiplier *= 10;
+        }
+        else if(str[i] == ' '){
+            if(grade[j] < 0 || grade[j] > 100){//检测成绩输入是否合法
+                grade [0] = -1;
+                return;
+            }
+
+            multiplier = 1;
+            j--;
+            times++;
+
+            if(times > 2){//超过2个空格说明在成绩这一块用户输入没有按照规则输入
+                grade[0] = -1;
+                return;
+            }
+        }
+        else{
+            grade[0] = -1;
+            return;
+        }
+    }
+}

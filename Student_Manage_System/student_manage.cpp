@@ -20,12 +20,7 @@ void addStudent(){
         getline(std::cin, p1 -> ids, ' ');//获取学号和姓名,并且如果遇到的是空格直接停止
         getline(std::cin, p1 -> names, ' ');
 
-        for(int i = 1; i <= 3; i++){//存在问题，如果用户输入的是abc等字符，也可以正常获取并且会回到主菜单
-            std::cin>>grade[i];
-            if(grade[i] < 0 || grade[i] > 100)
-                grade[0] = -1;
-        }
-        std::cin.ignore(1000, '\n');//读取完后清除缓冲区
+        grade_valid(grade);
 
         ids_check((p1 -> ids), &input);
         
@@ -180,12 +175,7 @@ void modifyStudent(){
         std::cout<<"Tips：不修改的部分则填入原始数据,每个数据用空格隔开\n";
         
         getline(std::cin, name, ' ');
-        for(int i = 1; i <= 3; i++){
-            std::cin>>grade[i];
-            if(grade[i] < 0 || grade[i] > 100)
-                grade[0] = -1;//标记成绩是否输入合法
-        }
-        std::cin.ignore(1000, '\n');//清除缓冲区
+        grade_valid(grade);
 
         if(grade[0] == -1){
             std::cout<<"\n成绩输入不合法\n";
