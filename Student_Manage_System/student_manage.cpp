@@ -67,13 +67,9 @@ void addStudent(){
 
 //==F3（显示全部）==
 void showAll(){
-    if((head -> next) == nullptr){
-        std::cout<<"现在系统中无存储任何学生信息。\n";
-        std::cout<<"按回车返回主菜单";
-        std::cin.ignore(1000, '\n');
-        std::cout<<std::endl;
+    if(!check_head())
         return;
-    }
+
 
     student *p = head -> next;
 
@@ -137,13 +133,8 @@ void findStudent(){
 
 //==F5(按学号修改)==
 void modifyStudent(){
-    if((head -> next) == nullptr){//检测是否有学生信息
-        std::cout<<"现在系统中无存储任何学生信息。\n";
-        std::cout<<"按回车返回主菜单";
-        std::cin.ignore(1000, '\n');
-        std::cout<<std::endl;
+    if(!check_head())
         return;
-    }
     
     student *p = head -> next;
     p = search_ids(p, 5);
@@ -206,13 +197,8 @@ void modifyStudent(){
 
 //==F6(按学号删除)==
 void deleteStudent(){
-    if((head -> next) == nullptr){//检测是否有学生信息
-        std::cout<<"现在系统中无存储任何学生信息。\n";
-        std::cout<<"按回车返回主菜单";
-        std::cin.ignore(1000, '\n');
-        std::cout<<std::endl;
+    if(!check_head())//检测系统中是否有学生信息
         return;
-    }
 
     student *p = head -> next;
     p = search_ids(p, 6);

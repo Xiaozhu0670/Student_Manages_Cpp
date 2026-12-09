@@ -69,4 +69,7 @@ student* search_ids(student *p, int choice);//主要用于F4、F5、F6
 
 //==成绩合法性==
 void grade_valid(int grade[]);
+
+//==检测是否含有学生信息==
+bool check_head();
 #endif
