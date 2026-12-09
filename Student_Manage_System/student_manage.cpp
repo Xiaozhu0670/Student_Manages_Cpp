@@ -221,6 +221,7 @@ void deleteStudent(){
 
     (p1 -> next) = p -> next;
     delete p;//删除节点
+    n--;//减少人数
     
     std::cout<<"\n已经成功删除改学生\n按回车返回主菜单。";
     std::cin.ignore(1000, '\n');
