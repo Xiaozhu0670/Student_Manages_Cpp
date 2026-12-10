@@ -66,7 +66,8 @@ void statBySubject(){
 
 //==F8(总分排序)==
 void sortByTotal(){
-
+    if(!check_head())
+        return;
 }
 
 //==F9(排名输出)==
