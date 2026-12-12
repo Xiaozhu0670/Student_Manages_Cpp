@@ -70,7 +70,16 @@ void sortByTotal(){
         return;
 
     student *p = head -> next;
-    link_merged(1, n, p);
+    p = link_merged(1, n, p);
+    head -> next = p;
+
+    for(int i = 0; i < n; i++){//从0开始，才可以让if有检测机会
+        if(p -> next == nullptr){
+            tail = p;//同步首尾
+            break;
+        }
+        p = p -> next;
+    }
 
     std::cout<<"已经完成按总分排序。";
     std::cout<<"\n按回车回到主菜单";
