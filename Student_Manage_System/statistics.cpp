@@ -68,6 +68,14 @@ void statBySubject(){
 void sortByTotal(){
     if(!check_head())
         return;
+
+    student *p = head -> next;
+    link_merged(1, n, p);
+
+    std::cout<<"已经完成按总分排序。";
+    std::cout<<"\n按回车回到主菜单";
+    std::cin.ignore(1000, '\n');
+    std::cout<<std::endl;
 }
 
 //==F9(排名输出)==

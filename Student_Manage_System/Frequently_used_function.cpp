@@ -108,3 +108,60 @@ bool check_head(){
 
     return 1;
 }
+
+//==链表归并排序==
+student* link_merged(int left, int right, student *p_left){
+    if(left >= right)//左边界大于有边界，此时最多只有一个元素
+        return p_left;
+    
+    int middle = (left + right)/2;
+    student *p_right = p_left;
+    for(int i = left; i < middle; i++){
+        p_right = p_right -> next;
+        if(i == middle - 1)
+            p_right -> next = nullptr;
+    }
+    //找到(middle+1)对应的节点，即找到了右边子数列的开头
+    
+    p_left = link_merged(left, middle, p_left);
+    p_right = link_merged(middle + 1, right, p_right);
+
+    int l = left, r = middle + 1;
+    student *begin;
+    if((p_left -> total) > (p_right -> total)){
+        begin = p_right;
+        r++;
+        p_right = p_right -> next;
+    }
+    else{
+        begin = p_left;
+        l++;
+        p_left = p_left -> next;
+    }
+    student *p = begin;
+
+    while(l <= r){
+        if(l <= middle && r <= right){
+            if((p_left -> total) <= (p_right -> total)){//'='保证稳定性
+                p -> next = p_left;
+                p_left = p_left -> next;
+                l++;
+            }
+            else{//左边大于右边时
+                p -> next = p_right;
+                p_right = p_right -> next;
+                r++;
+            }
+        }
+        else if(r <= right){
+            p -> next = p_right;
+            break;
+        }
+        else if(l <= middle){
+            p -> next = p_left;
+            break;
+        }
+    }
+
+    return begin;
+}

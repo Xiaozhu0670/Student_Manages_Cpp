@@ -71,13 +71,13 @@ int main(){
             case 5 :
                 deleteStudent();
                 break;
-/*            case 6 :
+            case 6 :
                 statBySubject();
                 break;
             case 7 :
                 sortByTotal();
                 break;
-            case 8 :
+/*            case 8 :
                 printRank();
                 break;
             case 9 :

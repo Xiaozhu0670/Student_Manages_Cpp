@@ -72,4 +72,7 @@ void grade_valid(int grade[]);
 
 //==检测是否含有学生信息==
 bool check_head();
+
+//==链表归并排序==
+student* link_merged(int left, int right, student *p_left);
 #endif
