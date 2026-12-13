@@ -1,5 +1,6 @@
 #include "globals.h"
 #include <iostream>
+#include <string>
 
 //==F7(单科统计)==
 void statBySubject(){
@@ -119,5 +120,51 @@ void printRank(){
 
 //==F10(分段统计)==
 void statBySegment(){
+    if(!check_head())
+        return;
 
+    int score[3][4] = {0};
+    student *p = head -> next;
+    for(int i = 1; i <= n; i++){
+        if((p -> chinese) >= 90)
+            score[0][0]++;
+        else if((p -> chinese) >= 80 && (p -> chinese) < 90)
+            score[0][1]++;
+        else if((p -> chinese) >= 60 && (p -> chinese) < 80)
+            score[0][2]++;
+        else if((p -> chinese) < 60)
+            score[0][3]++;
+        
+        if((p -> math) >= 90)
+            score[1][0]++;
+        else if((p -> math) >= 80 && (p -> math) < 90)
+            score[1][1]++;
+        else if((p -> math) >= 60 && (p -> math) < 80)
+            score[1][2]++;
+        else    if((p -> math) < 60)
+            score[1][3]++;
+        
+        if((p -> english) >= 90)
+            score[2][0]++;
+        else if((p -> english) >= 80 && (p -> english) < 90)
+            score[2][1]++;
+        else if((p -> english) >= 60 && (p -> english) < 80)
+            score[2][2]++;
+        else if((p -> english) < 60)
+            score[2][3]++;
+        
+        p = p -> next;
+    }
+
+    std::cout<<"分数段\t\t|语文\t|数学\t|英语\n";
+    std::string str[4] = {"[90,100)\t|", "[80,90)\t\t|", "[60,80)\t\t|", "[0,60)\t\t|"};
+    for(int i = 0; i < 4 ; i++){
+        std::cout<<str[i] <<score[0][i] <<"\t|" <<score[1][i] <<"\t|";
+        std::cout<<score[2][i] <<std::endl;
+    }
+
+    std::cout<<"各个分段已统计完成";
+    std::cout<<"\n按回车回到主菜单";
+    std::cin.ignore(1000, '\n');
+    std::cout<<std::endl;
 }
