@@ -81,6 +81,8 @@ void sortByTotal(){
         p = p -> next;
     }
 
+    merge_sort_confirmed = true;
+
     std::cout<<"已经完成按总分排序。";
     std::cout<<"\n按回车回到主菜单";
     std::cin.ignore(1000, '\n');
@@ -89,7 +91,30 @@ void sortByTotal(){
 
 //==F9(排名输出)==
 void printRank(){
+    if(!check_head())
+        return;
 
+    if(!merge_sort_confirmed){//未排序的时候，自动按排序
+        std::cout<<"尚未按总分排序，请先在主菜单选择总分排序";
+        std::cout<<"\n按回车回到主菜单";
+        std::cin.ignore(1000, '\n');
+        std::cout<<std::endl;
+        return;
+    }
+
+    student *p = head -> next;
+    std::cout<<"名次\t|学号\t|姓名\t|总分" <<std::endl;
+    for(int i = 1; i <= n; i++){
+        std::cout<<i <<"\t|" <<p -> ids <<"\t|" <<p -> names <<"\t|" <<p -> total;
+        std::cout<<std::endl;
+
+        p = p -> next;
+    }
+
+    std::cout<<"排名已完全展示";
+    std::cout<<"\n按回车回到主菜单";
+    std::cin.ignore(1000, '\n');
+    std::cout<<std::endl;
 }
 
 //==F10(分段统计)==
