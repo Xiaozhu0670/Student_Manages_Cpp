@@ -4,6 +4,7 @@
 
 student *head, *tail;
 int n = 0;//为globals中的全局变量声明分配地址与初始化
+bool merge_sort_confirmed = false;
 
 int main(){
     //==先将控制台切换为UTF-8的编码
@@ -77,13 +78,13 @@ int main(){
             case 7 :
                 sortByTotal();
                 break;
-/*            case 8 :
+            case 8 :
                 printRank();
                 break;
             case 9 :
                 statBySegment();
                 break;
-            case 10 :
+/*            case 10 :
                 saveToFile();
                 break;
             case 11 :

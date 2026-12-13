@@ -63,6 +63,7 @@ void addStudent(){
         }
 
     }
+    merge_sort_confirmed = false;//标注排序可能被打乱
 }
 
 //==F3（显示全部）==
@@ -188,6 +189,8 @@ void modifyStudent(){
         }
         (p -> avg) = (p -> total) / 3.0;//计算平均分(avg)和总分(total)
 
+        merge_sort_confirmed = false;
+
         std::cout<<"\n信息修改成功\n按回车返回主菜单。";
         std::cin.ignore(1000, '\n');
         std::cout<<std::endl;
@@ -222,6 +225,7 @@ void deleteStudent(){
     (p1 -> next) = p -> next;
     delete p;//删除节点
     n--;//减少人数
+    merge_sort_confirmed = false;//标注排序可能被打乱
     
     std::cout<<"\n已经成功删除改学生\n按回车返回主菜单。";
     std::cin.ignore(1000, '\n');

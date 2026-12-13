@@ -16,7 +16,7 @@ struct student{
 
 extern student *head, *tail;//通过extern先告诉编译器有这个变量，然后需要在main.cpp的main函数外再声明，来分配内存地址。
 extern int n;//记录人数
-extern bool merge_sort_confirmed;
+extern bool merge_sort_confirmed;//记录是否进行了总分排序
 
 //==F2（录入学生）==
 void addStudent();
