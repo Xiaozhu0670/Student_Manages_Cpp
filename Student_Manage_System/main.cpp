@@ -84,12 +84,12 @@ int main(){
             case 9 :
                 statBySegment();
                 break;
-/*            case 10 :
-                saveToFile();
+            case 10 :
+                saveToFile("Student_data.txt");
                 break;
             case 11 :
-                loadFromFile();
-                break;*/
+                loadFromFile("test_data");
+                break;
         }
         
     }
