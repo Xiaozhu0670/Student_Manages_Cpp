@@ -170,3 +170,12 @@ student* link_merged(int left, int right, student *p_left){
 
     return begin;
 }
+
+//==释放空间==
+void delete_linked_list(){
+    student *p = head;
+    for(int i = 0; i <= n; i++){
+        p = head -> next;
+        delete head;
+    }
+}

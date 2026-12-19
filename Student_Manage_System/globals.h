@@ -76,4 +76,7 @@ bool check_head();
 
 //==链表归并排序==
 student* link_merged(int left, int right, student *p_left);
+
+//==释放空间==
+void delete_linked_list();
 #endif

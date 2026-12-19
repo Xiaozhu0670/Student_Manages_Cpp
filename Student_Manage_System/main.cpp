@@ -88,13 +88,13 @@ int main(){
                 saveToFile("Student_data.txt");
                 break;
             case 11 :
-                loadFromFile("test_data");
+                loadFromFile("test_data.txt");
                 break;
         }
         
     }
         
-    
+    delete_linked_list();//释放空间
 
     return 0;
 }
