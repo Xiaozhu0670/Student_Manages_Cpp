@@ -16,14 +16,15 @@ int main(){
     head = tail;
 
     while(true){
-        std::cout<<"======学生成绩管理系统======" <<std::endl;
+        std::cout<<"==========学生成绩管理系统==========" <<std::endl;
         std::cout<<"1.录入学生        2.显示全部\n";
         std::cout<<"3.按学号查找      4.按学号修改\n";
         std::cout<<"5.按学号删除      6.单科统计\n";
         std::cout<<"7.总分排序        8.排名输出\n";
-        std::cout<<"9.分段统计        10.保存到文件\n";
-        std::cout<<"11.从文件加载     0.退出\n";
-        std::cout<<"===============================" <<std::endl <<"请选择：";
+        std::cout<<"9.分段统计        10.头英文字大写\n";
+        std::cout<<"11.保存到文件     12.从文件加载\n";
+        std::cout<<"0.退出\n";
+        std::cout<<"====================================" <<std::endl <<"请选择：";
 
         int choice;
         if(!(std::cin>>choice)){
@@ -85,9 +86,12 @@ int main(){
                 statBySegment();
                 break;
             case 10 :
-                saveToFile("Student_data.txt");
+                Upper_Case();
                 break;
             case 11 :
+                saveToFile("Student_data.txt");
+                break;
+            case 12 :
                 loadFromFile("test_data.txt");
                 break;
         }

@@ -50,7 +50,7 @@ void statBySegment();
 
 //3.======Sring_utils(姓名/学号处理)======
 //==F11(姓名处理)==
-
+void Upper_Case();
 
 //==F12(学号检验)==
 void ids_check(std::string name, int *input);
