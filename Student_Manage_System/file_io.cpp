@@ -110,4 +110,9 @@ void loadFromFile(const std::string &filename){
     delete begin;//清除该空间的头结点
 
     loadfile.close();
+
+    std::cout<<"已将学生信息保存到文件test_data.txt\n";
+    std::cout<<"按回车返回主菜单";
+    std::cin.ignore(1000, '\n');
+    std::cout<<std::endl;
 }
