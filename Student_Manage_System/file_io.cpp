@@ -111,7 +111,7 @@ void loadFromFile(const std::string &filename){
 
     loadfile.close();
 
-    std::cout<<"已将学生信息保存到文件test_data.txt\n";
+    std::cout<<"已从文件test_data.txt中加载学生信息\n";
     std::cout<<"按回车返回主菜单";
     std::cin.ignore(1000, '\n');
     std::cout<<std::endl;
