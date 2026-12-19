@@ -7,6 +7,7 @@ student* search_ids(student *p, int choice){
     str[4] = "查找";
     str[5] = "修改";
     str[6] = "删除";
+    str[11] = "来使头英文名字大写";
     
     while(p != nullptr){
         int input = 1;
@@ -177,5 +178,6 @@ void delete_linked_list(){
     for(int i = 0; i <= n; i++){
         p = head -> next;
         delete head;
+        head = p;
     }
 }
