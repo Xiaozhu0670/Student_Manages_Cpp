@@ -65,18 +65,18 @@ void loadFromFile(const std::string &filename);
 
 
 //5.======常用函数(Frequently_used_functions)======
-//==学号搜寻==
+//==F15(学号搜寻)==
 student* search_ids(student *p, int choice);//主要用于F4、F5、F6
 
-//==成绩合法性==
+//==F16(成绩合法性)==
 void grade_valid(int grade[]);
 
-//==检测是否含有学生信息==
+//==F17(检测是否含有学生信息)==
 bool check_head();
 
-//==链表归并排序==
+//==F18(链表归并排序)==
 student* link_merged(int left, int right, student *p_left);
 
-//==释放空间==
+//==F19(释放空间)==
 void delete_linked_list();
 #endif
