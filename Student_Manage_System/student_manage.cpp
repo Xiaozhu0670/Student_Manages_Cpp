@@ -96,13 +96,8 @@ void showAll(){
 
 //==F4（按学号查找）==
 void findStudent(){
-    if((head -> next) == nullptr){
-        std::cout<<"现在系统中无存储任何学生信息。\n";
-        std::cout<<"按回车返回主菜单";
-        std::cin.ignore(1000, '\n');
-        std::cout<<std::endl;
+    if(!check_head())
         return;
-    }
 
     student *p = head -> next;
 
@@ -222,7 +217,7 @@ void deleteStudent(){
         p1 = p1 -> next;
     }
 
-    (p1 -> next) = p -> next;
+    (p1 -> next) = p -> next;//承接p指向的节点
     delete p;//删除节点
     n--;//减少人数
     merge_sort_confirmed = false;//标注排序可能被打乱

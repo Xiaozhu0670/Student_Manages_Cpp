@@ -1,7 +1,7 @@
 #include "globals.h"
 #include <iostream>
 
-//==学号搜寻==，主要用于F4、F5、F6
+//==学号搜寻==，主要用于F4-6、F11
 student* search_ids(student *p, int choice){
     std::string str[15] = {};
     str[4] = "查找";
@@ -97,7 +97,7 @@ void grade_valid(int grade[]){
     }
 }
 
-//==检测是否含有学生信息==，主要用于F3-F7
+//==检测是否含有学生信息==，主要用于F3-F11、F13
 bool check_head(){
     if((head -> next) == nullptr){//检测是否有学生信息
         std::cout<<"现在系统中无存储任何学生信息。\n";
@@ -110,7 +110,7 @@ bool check_head(){
     return 1;
 }
 
-//==链表归并排序==
+//==链表归并排序==，主要用于F8
 student* link_merged(int left, int right, student *p_left){
     if(left >= right)//左边界大于有边界，此时最多只有一个元素
         return p_left;
